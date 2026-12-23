@@ -3,6 +3,8 @@ const TRANSLATIONS = {
     de: {
         title: "Währungsrechner",
         language: "Sprache",
+        theme: "Dunkles Design",
+        close: "Schließen",
         amount: "Betrag",
         from: "Von",
         to: "Nach",
@@ -13,12 +15,14 @@ const TRANSLATIONS = {
         enterAmount: "Bitte einen gültigen Betrag eingeben, z. B. 100 oder 12,50",
         error: "Die Kurse konnten nicht geladen werden. Bitte Internetverbindung prüfen.",
         retry: "Erneut versuchen",
-        updated: "Kurse vom {date}, täglich aktualisiert",
+        updated: "Aktuelle Kurse · {date}",
         offline: "Keine aktuellen Kurse verfügbar. Gerechnet wird mit den Kursen vom {date}."
     },
     en: {
         title: "Currency Converter",
         language: "Language",
+        theme: "Dark mode",
+        close: "Close",
         amount: "Amount",
         from: "From",
         to: "To",
@@ -29,12 +33,14 @@ const TRANSLATIONS = {
         enterAmount: "Please enter a valid amount, e.g. 100 or 12.50",
         error: "The rates could not be loaded. Please check your internet connection.",
         retry: "Try again",
-        updated: "Rates from {date}, updated daily",
+        updated: "Current rates · {date}",
         offline: "No current rates available. Using the rates from {date}."
     },
     it: {
         title: "Convertitore di valuta",
         language: "Lingua",
+        theme: "Tema scuro",
+        close: "Chiudi",
         amount: "Importo",
         from: "Da",
         to: "A",
@@ -45,12 +51,14 @@ const TRANSLATIONS = {
         enterAmount: "Inserisci un importo valido, ad es. 100 o 12,50",
         error: "Impossibile caricare i tassi. Controlla la connessione a Internet.",
         retry: "Riprova",
-        updated: "Tassi del {date}, aggiornati ogni giorno",
+        updated: "Tassi aggiornati · {date}",
         offline: "Tassi attuali non disponibili. Vengono usati i tassi del {date}."
     },
     tr: {
         title: "Döviz Çevirici",
         language: "Dil",
+        theme: "Koyu tema",
+        close: "Kapat",
         amount: "Tutar",
         from: "Kaynak para birimi",
         to: "Hedef para birimi",
@@ -61,12 +69,14 @@ const TRANSLATIONS = {
         enterAmount: "Lütfen geçerli bir tutar girin, örn. 100 veya 12,50",
         error: "Kurlar yüklenemedi. Lütfen internet bağlantınızı kontrol edin.",
         retry: "Tekrar dene",
-        updated: "Kur tarihi: {date}, her gün güncellenir",
+        updated: "Güncel kurlar · {date}",
         offline: "Güncel kurlar alınamadı. Kullanılan kur tarihi: {date}."
     },
     ar: {
         title: "محول العملات",
         language: "اللغة",
+        theme: "الوضع الداكن",
+        close: "إغلاق",
         amount: "المبلغ",
         from: "من",
         to: "إلى",
@@ -77,7 +87,7 @@ const TRANSLATIONS = {
         enterAmount: "الرجاء إدخال مبلغ صالح، مثل 100 أو 12.50",
         error: "تعذر تحميل الأسعار. يرجى التحقق من الاتصال بالإنترنت.",
         retry: "إعادة المحاولة",
-        updated: "أسعار يوم {date}، تُحدَّث يوميًا",
+        updated: "أسعار محدَّثة · {date}",
         offline: "الأسعار الحالية غير متوفرة. يتم الحساب بأسعار يوم {date}."
     }
 };

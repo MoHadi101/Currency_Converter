@@ -44,6 +44,8 @@ function renderResult() {
     $("amount-error").hidden = valid;
     $("retry").hidden = status !== "error" && !(ready && data.offline);
     $("result").classList.toggle("is-error", status === "error");
+    $("live").hidden = !ready;
+    $("live").classList.toggle("is-offline", ready && data.offline);
 
     $("result-from").textContent = ready && valid ? `${formatAmount(amount, lang)} ${from} =` : "";
     $("result-rate").textContent = "";
@@ -77,8 +79,10 @@ function change(values) {
 }
 
 async function refreshRates() {
-    state.status = "loading";
-    renderResult();
+    if (!state.data) {
+        state.status = "loading";
+        renderResult();
+    }
     try {
         state.data = await loadRates();
         state.status = "ready";
@@ -99,7 +103,12 @@ $("amount").addEventListener("input", renderResult);
 $("amount").addEventListener("focus", event => event.target.select());
 $("swap").addEventListener("click", () => change({ from: state.to, to: state.from }));
 $("language").addEventListener("change", event => change({ lang: event.target.value }));
+$("theme").addEventListener("click", toggleTheme);
 $("retry").addEventListener("click", refreshRates);
+
+// Kurse auffrischen, wenn jemand zur offenen Seite zurückkehrt oder wieder online ist
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshRates(); });
+window.addEventListener("online", refreshRates);
 
 loadSettings();
 render();

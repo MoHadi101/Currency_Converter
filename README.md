@@ -11,6 +11,7 @@ Währungsrechner für 21 Währungen in 5 Sprachen, ohne Installation und ohne AP
 - Deutsch, Englisch, Italienisch, Türkisch und Arabisch (von rechts nach links)
 - Sprache und Währungen bleiben beim nächsten Besuch erhalten
 - Ohne Verbindung wird mit den zuletzt geladenen Kursen gerechnet, mit Datumshinweis
+- Helles und dunkles Design, umschaltbar
 - Für Handy und Desktop, vollständig mit der Tastatur bedienbar
 
 ## Starten
@@ -31,6 +32,7 @@ Currency_Converter/
     ├── currencies.js       Währungen und ihre Namen
     ├── translations.js     Texte der Oberfläche
     ├── numbers.js          Zahlen einlesen und formatieren
+    ├── theme.js            Helles und dunkles Design
     ├── rates.js            Kurse laden und zwischenspeichern
     ├── currency-picker.js  Währungsauswahl mit Suche
     └── app.js              Hauptprogramm
@@ -40,7 +42,7 @@ Eine neue Währung ist eine neue Zeile in `currencies.js`. Für eine neue Sprach
 
 ## Kurse
 
-Die Kurse stammen vom offenen Zugang der [Exchange Rate API](https://www.exchangerate-api.com) und werden einmal täglich aktualisiert. Der Quellenhinweis auf der Seite ist Nutzungsbedingung. Die Flaggen kommen von [flagcdn.com](https://flagcdn.com).
+Die Kurse stammen von der freien [Currency API](https://github.com/fawazahmed0/exchange-api) (CC0) und werden einmal täglich aktualisiert. Sie nennt das Syrische Pfund noch in alten Pfund, `rates.js` rechnet es in neue Pfund um (100 alte = 1 neues). Die Flaggen kommen von [flagcdn.com](https://flagcdn.com).
 
 ## Währungen
 

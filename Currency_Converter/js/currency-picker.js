@@ -3,6 +3,9 @@ function flagUrl(currency) {
     return `https://flagcdn.com/${currency.country}.svg`;
 }
 
+// Auf Touch-Geräten soll die Tastatur erst beim Antippen des Suchfelds kommen.
+const touchDevice = matchMedia("(pointer: coarse)");
+
 // Kleinschreibung ohne Akzente, damit "turk" auch "Türkische Lira" findet.
 function searchable(text) {
     return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ı/g, "i");
@@ -21,12 +24,14 @@ class CurrencyPicker {
 
         this.button.addEventListener("click", () => this.panel.hidden ? this.open() : this.close());
         this.search.addEventListener("input", () => this.renderList());
-        this.search.addEventListener("keydown", event => this.onKeydown(event));
+        this.panel.addEventListener("keydown", event => this.onKeydown(event));
         this.list.addEventListener("mousedown", event => event.preventDefault());
         this.list.addEventListener("click", event => {
             const option = event.target.closest("[role=option]");
             if (option) this.choose(option.dataset.code);
         });
+        root.querySelector(".picker-close").addEventListener("click", () => this.close());
+        root.querySelector(".picker-backdrop").addEventListener("click", () => this.close());
         document.addEventListener("pointerdown", event => {
             if (!root.contains(event.target)) this.close(false);
         });
@@ -48,15 +53,17 @@ class CurrencyPicker {
 
     open() {
         this.panel.hidden = false;
+        this.root.classList.add("open");
         this.button.setAttribute("aria-expanded", "true");
         this.search.value = "";
         this.renderList();
-        this.search.focus();
+        (touchDevice.matches ? this.panel : this.search).focus();
     }
 
     close(returnFocus = true) {
         if (this.panel.hidden) return;
         this.panel.hidden = true;
+        this.root.classList.remove("open");
         this.button.setAttribute("aria-expanded", "false");
         if (returnFocus) this.button.focus();
     }
@@ -108,6 +115,7 @@ class CurrencyPicker {
     }
 
     onKeydown(event) {
+        if (event.key === "Enter" && event.target.closest(".picker-close")) return;
         if (event.key === "ArrowDown") this.setActive(this.active + 1);
         else if (event.key === "ArrowUp") this.setActive(this.active - 1);
         else if (event.key === "Enter") {

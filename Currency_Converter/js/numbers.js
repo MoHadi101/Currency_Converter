@@ -46,5 +46,5 @@ function formatAmount(value, lang) {
 }
 
 function formatDate(ms, lang) {
-    return new Intl.DateTimeFormat(LOCALES[lang], { dateStyle: "long" }).format(ms);
+    return new Intl.DateTimeFormat(LOCALES[lang], { dateStyle: "long", timeZone: "UTC" }).format(ms);
 }
