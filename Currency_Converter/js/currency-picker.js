@@ -6,6 +6,9 @@ function flagUrl(currency) {
 // Auf Touch-Geräten soll die Tastatur erst beim Antippen des Suchfelds kommen.
 const touchDevice = matchMedia("(pointer: coarse)");
 
+// Auf kleinen Bildschirmen (auch quer) füllt die Auswahl die ganze Seite.
+const smallScreen = matchMedia("(max-width: 560px), (pointer: coarse) and (max-height: 560px)");
+
 // Kleinschreibung ohne Akzente, damit "turk" auch "Türkische Lira" findet.
 function searchable(text) {
     return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ı/g, "i");
@@ -31,7 +34,6 @@ class CurrencyPicker {
             if (option) this.choose(option.dataset.code);
         });
         root.querySelector(".picker-close").addEventListener("click", () => this.close());
-        root.querySelector(".picker-backdrop").addEventListener("click", () => this.close());
         document.addEventListener("pointerdown", event => {
             if (!root.contains(event.target)) this.close(false);
         });
@@ -55,7 +57,7 @@ class CurrencyPicker {
         this.panel.hidden = false;
         this.root.classList.add("open");
         this.button.setAttribute("aria-expanded", "true");
-        this.lockPage();
+        this.showFullscreen();
         this.search.value = "";
         this.renderList();
         (touchDevice.matches ? this.panel : this.search).focus();
@@ -66,25 +68,25 @@ class CurrencyPicker {
         this.panel.hidden = true;
         this.root.classList.remove("open");
         this.button.setAttribute("aria-expanded", "false");
-        this.unlockPage();
+        this.leaveFullscreen();
         if (returnFocus) this.button.focus({ preventScroll: true });
     }
 
-    // Auf dem Handy liegt die Auswahl als Blatt über der Seite. Die Seite dahinter
-    // wird festgehalten, sonst scrollt sie statt der Liste (vor allem auf dem iPhone).
-    lockPage() {
-        this.locked = getComputedStyle(this.panel).position === "fixed";
-        if (!this.locked) return;
+    // Die Liste ist dann der normale Seiteninhalt und die Seite selbst scrollt.
+    // Ein eigener Scrollbereich geht hier nicht: Manche Handy-Browser laden die Seite
+    // beim Wischen nach unten neu, solange die Seite selbst ganz oben steht.
+    showFullscreen() {
+        this.fullscreen = smallScreen.matches;
+        if (!this.fullscreen) return;
         this.pageScroll = window.scrollY;
-        document.body.style.top = `-${this.pageScroll}px`;
-        document.documentElement.classList.add("page-locked");
+        document.documentElement.classList.add("picking");
+        window.scrollTo(0, 0);
     }
 
-    unlockPage() {
-        if (!this.locked) return;
-        this.locked = false;
-        document.documentElement.classList.remove("page-locked");
-        document.body.style.top = "";
+    leaveFullscreen() {
+        if (!this.fullscreen) return;
+        this.fullscreen = false;
+        document.documentElement.classList.remove("picking");
         window.scrollTo(0, this.pageScroll);
     }
 
