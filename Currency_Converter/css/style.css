@@ -212,7 +212,7 @@ h1 {
     white-space: nowrap;
 }
 
-.picker-backdrop, .picker-head { display: none; }
+.picker-head { display: none; }
 
 .picker-panel {
     position: absolute;
@@ -350,69 +350,63 @@ h1 {
     h1 { font-size: 21px; }
 }
 
-/* Handy, auch quer: Auswahl als Blatt. Das ganze Blatt scrollt, Titel und Suche bleiben oben. */
-@media (max-width: 560px), (pointer: coarse) and (max-height: 560px) {
-    .page-locked, .page-locked body { overflow: hidden; overscroll-behavior: none; }
-    .page-locked body { position: fixed; inset-inline: 0; }
+/* Handy, auch quer: Die Auswahl ersetzt den Seiteninhalt, die Seite selbst scrollt.
+   Die Klasse "picking" setzt currency-picker.js. */
+.picking { overscroll-behavior-y: none; scroll-padding: 124px 0 16px; }
+.picking body { display: block; padding: 0; background: var(--card); }
+.picking .card { display: block; max-width: none; min-height: 100vh; min-height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; }
+.picking .currencies { display: block; margin: 0; }
 
-    .open .picker-backdrop {
-        display: block;
-        position: fixed;
-        z-index: 20;
-        inset: 0;
-        background: rgba(8, 5, 20, 0.6);
-        touch-action: none;
-    }
+.picking .header,
+.picking .result,
+.picking .swap,
+.picking .label,
+.picking .picker-button,
+.picking .field:not(:has(.picker.open)) { display: none; }
 
-    .picker-panel {
-        position: fixed;
-        z-index: 21;
-        inset: 12% 0 0;
-        display: block;
-        max-height: none;
-        padding: 0 16px calc(16px + env(safe-area-inset-bottom));
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scroll-padding: 124px 0 16px;
-        border: 0;
-        border-radius: 24px 24px 0 0;
-        animation: sheet 0.22s ease-out;
-    }
-
-    .picker-top {
-        position: sticky;
-        z-index: 1;
-        top: 0;
-        padding: 12px 0 8px;
-        background: var(--card);
-    }
-
-    .picker-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 8px;
-        font-size: 19px;
-    }
-
-    .picker-close {
-        width: 44px;
-        height: 44px;
-        background: var(--field);
-        border: 0;
-        border-radius: 50%;
-    }
-
-    .picker-list { margin: 0; overflow: visible; }
-    .picker-list li { min-height: 54px; }
+.picking .picker-panel {
+    position: static;
+    display: block;
+    max-height: none;
+    padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-/* Handy quer: jede Zeile Platz für die Liste nutzen */
-@media (pointer: coarse) and (max-height: 560px) and (orientation: landscape) {
-    .picker-panel { top: 0; border-radius: 0; scroll-padding-top: 72px; }
-    .picker-top { display: flex; flex-direction: row-reverse; align-items: center; gap: 12px; }
-    .picker-head { margin: 0; gap: 12px; }
-    .picker-search { flex: 1; width: auto; }
+.picking .picker-top {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    padding: 12px 0 8px;
+    background: var(--card);
+}
+
+.picking .picker-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 19px;
+}
+
+.picker-close {
+    width: 44px;
+    height: 44px;
+    background: var(--field);
+    border: 0;
+    border-radius: 50%;
+}
+
+.picking .picker-list { margin: 0; overflow: visible; }
+.picking .picker-list li { min-height: 54px; }
+
+/* Handy quer: Titel und Suche in einer Zeile */
+@media (max-height: 560px) and (orientation: landscape) {
+    .picking { scroll-padding-top: 72px; }
+    .picking .picker-top { display: flex; flex-direction: row-reverse; align-items: center; gap: 12px; }
+    .picking .picker-head { margin: 0; gap: 12px; }
+    .picking .picker-search { flex: 1; width: auto; }
 }
 
 @media (max-width: 380px) {
@@ -420,8 +414,6 @@ h1 {
     h1 { flex-basis: 100%; }
     #language { flex: 1; }
 }
-
-@keyframes sheet { from { transform: translateY(40px); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
