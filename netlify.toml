@@ -1,0 +1,3 @@
+# Netlify veröffentlicht nur den Ordner mit der Webseite.
+[build]
+  publish = "Currency_Converter"
