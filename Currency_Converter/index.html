@@ -7,11 +7,16 @@
     <title>Währungsrechner</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
     <main class="card">
         <header class="header">
             <h1 data-text="title">Währungsrechner</h1>
+            <button type="button" class="theme" id="theme" data-label="theme">
+                <svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
             <select id="language" data-label="language">
                 <option value="de">Deutsch</option>
                 <option value="en">English</option>
@@ -21,57 +26,65 @@
             </select>
         </header>
 
-        <div class="field">
-            <label class="label" for="amount" data-text="amount">Betrag</label>
-            <input type="text" id="amount" inputmode="decimal" autocomplete="off" value="1" aria-describedby="amount-error">
-            <p class="field-error" id="amount-error" role="alert" data-text="enterAmount" hidden></p>
-        </div>
-
-        <div class="currencies">
+        <div class="form">
             <div class="field">
-                <span class="label" id="from-label" data-text="from">Von</span>
-                <div class="picker" id="from">
-                    <button type="button" class="picker-button" id="from-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="from-label from-button">
-                        <img class="picker-flag" alt="">
-                        <span class="picker-text"><strong class="picker-code"></strong> <span class="picker-name"></span></span>
-                    </button>
-                    <div class="picker-panel" hidden>
-                        <input type="text" class="picker-search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="from-list" autocomplete="off" spellcheck="false" data-label="search" data-placeholder="search">
-                        <ul class="picker-list" id="from-list" role="listbox" aria-labelledby="from-label"></ul>
-                        <p class="picker-empty" data-text="noMatch" hidden></p>
+                <label class="label" for="amount" data-text="amount">Betrag</label>
+                <input type="text" id="amount" inputmode="decimal" autocomplete="off" value="1" aria-describedby="amount-error">
+                <p class="field-error" id="amount-error" role="alert" data-text="enterAmount" hidden></p>
+            </div>
+
+            <div class="currencies">
+                <div class="field">
+                    <span class="label" id="from-label" data-text="from">Von</span>
+                    <div class="picker" id="from">
+                        <button type="button" class="picker-button" id="from-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="from-label from-button">
+                            <img class="picker-flag" alt="">
+                            <span class="picker-text"><strong class="picker-code"></strong> <span class="picker-name"></span></span>
+                        </button>
+                        <div class="picker-backdrop"></div>
+                        <div class="picker-panel" tabindex="-1" hidden>
+                            <div class="picker-head">
+                                <strong data-text="from"></strong>
+                                <button type="button" class="picker-close" data-label="close">✕</button>
+                            </div>
+                            <input type="text" class="picker-search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="from-list" autocomplete="off" spellcheck="false" data-label="search" data-placeholder="search">
+                            <ul class="picker-list" id="from-list" role="listbox" aria-labelledby="from-label"></ul>
+                            <p class="picker-empty" data-text="noMatch" hidden></p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <button type="button" class="swap" id="swap" data-label="swap">
-                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="field">
-                <span class="label" id="to-label" data-text="to">Nach</span>
-                <div class="picker" id="to">
-                    <button type="button" class="picker-button" id="to-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="to-label to-button">
-                        <img class="picker-flag" alt="">
-                        <span class="picker-text"><strong class="picker-code"></strong> <span class="picker-name"></span></span>
-                    </button>
-                    <div class="picker-panel" hidden>
-                        <input type="text" class="picker-search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="to-list" autocomplete="off" spellcheck="false" data-label="search" data-placeholder="search">
-                        <ul class="picker-list" id="to-list" role="listbox" aria-labelledby="to-label"></ul>
-                        <p class="picker-empty" data-text="noMatch" hidden></p>
+                <button type="button" class="swap" id="swap" data-label="swap">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="field">
+                    <span class="label" id="to-label" data-text="to">Nach</span>
+                    <div class="picker" id="to">
+                        <button type="button" class="picker-button" id="to-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="to-label to-button">
+                            <img class="picker-flag" alt="">
+                            <span class="picker-text"><strong class="picker-code"></strong> <span class="picker-name"></span></span>
+                        </button>
+                        <div class="picker-backdrop"></div>
+                        <div class="picker-panel" tabindex="-1" hidden>
+                            <div class="picker-head">
+                                <strong data-text="to"></strong>
+                                <button type="button" class="picker-close" data-label="close">✕</button>
+                            </div>
+                            <input type="text" class="picker-search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="to-list" autocomplete="off" spellcheck="false" data-label="search" data-placeholder="search">
+                            <ul class="picker-list" id="to-list" role="listbox" aria-labelledby="to-label"></ul>
+                            <p class="picker-empty" data-text="noMatch" hidden></p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
         <section class="result" id="result" aria-live="polite">
+            <p class="live" id="live"><span class="dot" aria-hidden="true"></span><span id="rates-info"></span></p>
             <p id="result-from"></p>
             <p class="result-value" id="result-value"></p>
             <p id="result-rate" dir="ltr"></p>
             <button type="button" class="retry" id="retry" data-text="retry" hidden></button>
         </section>
-
-        <footer class="footer">
-            <p id="rates-info"></p>
-            <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" dir="ltr">Rates By Exchange Rate API</a>
-        </footer>
     </main>
 
     <script src="js/currencies.js"></script>
