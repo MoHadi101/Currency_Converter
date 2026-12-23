@@ -55,6 +55,7 @@ class CurrencyPicker {
         this.panel.hidden = false;
         this.root.classList.add("open");
         this.button.setAttribute("aria-expanded", "true");
+        this.lockPage();
         this.search.value = "";
         this.renderList();
         (touchDevice.matches ? this.panel : this.search).focus();
@@ -65,7 +66,26 @@ class CurrencyPicker {
         this.panel.hidden = true;
         this.root.classList.remove("open");
         this.button.setAttribute("aria-expanded", "false");
-        if (returnFocus) this.button.focus();
+        this.unlockPage();
+        if (returnFocus) this.button.focus({ preventScroll: true });
+    }
+
+    // Auf dem Handy liegt die Auswahl als Blatt über der Seite. Die Seite dahinter
+    // wird festgehalten, sonst scrollt sie statt der Liste (vor allem auf dem iPhone).
+    lockPage() {
+        this.locked = getComputedStyle(this.panel).position === "fixed";
+        if (!this.locked) return;
+        this.pageScroll = window.scrollY;
+        document.body.style.top = `-${this.pageScroll}px`;
+        document.documentElement.classList.add("page-locked");
+    }
+
+    unlockPage() {
+        if (!this.locked) return;
+        this.locked = false;
+        document.documentElement.classList.remove("page-locked");
+        document.body.style.top = "";
+        window.scrollTo(0, this.pageScroll);
     }
 
     choose(code) {
