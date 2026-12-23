@@ -1,34 +1,48 @@
-#  Currency Converter - Multi-Currency & Multi-Language
-# Link: https://waehrungsumrechner-app.netlify.app/
+# Währungsrechner
 
+Währungsrechner für 21 Währungen in 5 Sprachen, ohne Installation und ohne API-Schlüssel.
 
----
+**Live-Demo:** https://waehrungsumrechner-app.netlify.app/
 
-##  Überblick
+## Funktionen
 
-Ein **responsiver Währungsrechner** mit folgenden Highlights:
-- 🇺🇳 **21 internationale Währungen** mit echten Flaggen
--  **5 Sprachen** (Deutsch, Englisch, Italienisch, Türkisch, Arabisch)
--  **Live-Wechselkurse** über eine kostenlose API
--  **100% Responsive** – perfekt für Handy, Tablet und Desktop
--  **Sofortige Umrechnung** beim Tippen
+- Umrechnung direkt beim Tippen, auch mit Eingaben wie `12,50` oder `1.000,50`
+- Währungen per Suche finden und mit einem Klick tauschen
+- Deutsch, Englisch, Italienisch, Türkisch und Arabisch (von rechts nach links)
+- Sprache und Währungen bleiben beim nächsten Besuch erhalten
+- Ohne Verbindung wird mit den zuletzt geladenen Kursen gerechnet, mit Datumshinweis
+- Für Handy und Desktop, vollständig mit der Tastatur bedienbar
 
----
+## Starten
 
-##  Features
+```bash
+git clone https://github.com/MoHadi101/Currency_Converter.git
+```
 
-| Feature | Beschreibung |
-|---------|-------------|
-|  **Echte Flaggen** | Jede Währung hat ihre Landesflagge (EU-Flagge für Euro) |
-|  **Mehrsprachig** | 5 Sprachen mit automatischer RTL-Unterstützung für Arabisch |
-|  **Live-Kurse** | Echtzeit-Wechselkurse von ExchangeRate-API |
-|  **Responsive** | Optimiert für alle Bildschirmgrößen |
-|  **Modernes Design** | Gradienten, Animationen und Hover-Effekte |
-|  **Sofortige Konvertierung** | Ergebnis aktualisiert sich beim Tippen |
+Danach `Currency_Converter/index.html` im Browser öffnen.
 
----
+## Aufbau
 
-##  Unterstützte Währungen (21)
+```
+Currency_Converter/
+├── index.html
+├── css/style.css
+└── js/
+    ├── currencies.js       Währungen und ihre Namen
+    ├── translations.js     Texte der Oberfläche
+    ├── numbers.js          Zahlen einlesen und formatieren
+    ├── rates.js            Kurse laden und zwischenspeichern
+    ├── currency-picker.js  Währungsauswahl mit Suche
+    └── app.js              Hauptprogramm
+```
+
+Eine neue Währung ist eine neue Zeile in `currencies.js`. Für eine neue Sprache kommen Texte in `translations.js`, Namen in `currencies.js`, das Zahlenformat in `numbers.js` und ein Eintrag im Sprachmenü in `index.html` dazu.
+
+## Kurse
+
+Die Kurse stammen vom offenen Zugang der [Exchange Rate API](https://www.exchangerate-api.com) und werden einmal täglich aktualisiert. Der Quellenhinweis auf der Seite ist Nutzungsbedingung. Die Flaggen kommen von [flagcdn.com](https://flagcdn.com).
+
+## Währungen
 
 | Code | Flagge | Währung | Länder |
 |------|--------|---------|--------|
@@ -53,25 +67,3 @@ Ein **responsiver Währungsrechner** mit folgenden Highlights:
 | EGP | 🇪🇬 | Ägyptisches Pfund | Ägypten |
 | KWD | 🇰🇼 | Kuwaitischer Dinar | Kuwait |
 | SEK | 🇸🇪 | Schwedische Krone | Schweden |
-
----
-
-##  Unterstützte Sprachen
-
-| Flagge | Sprache | Sprachcode | Richtung |
-|--------|---------|------------|----------|
-| 🇩🇪 | Deutsch | `de` | LTR |
-| 🇬🇧 | English | `en` | LTR |
-| 🇮🇹 | Italiano | `it` | LTR |
-| 🇹🇷 | Türkçe | `tr` | LTR |
-| 🇸🇦 | العربية | `ar` | RTL (rechts nach links) |
-
----
-
-##  Installation
-
-### 1. Repository klonen
-
-```bash
-git clone https://github.com/dein-benutzername/currency-converter.git
-cd currency-converter

@@ -3,61 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>💱 Currency Converter - Mehrsprachig</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Währungsrechner für 21 Währungen in 5 Sprachen">
+    <title>Währungsrechner</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="language-selector">
-            <button class="lang-btn active" data-lang="de">🇩🇪 Deutsch</button>
-            <button class="lang-btn" data-lang="en">🇬🇧 English</button>
-            <button class="lang-btn" data-lang="it">🇮🇹 Italiano</button>
-            <button class="lang-btn" data-lang="tr">🇹🇷 Türkçe</button>
-            <button class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
+    <main class="card">
+        <header class="header">
+            <h1 data-text="title">Währungsrechner</h1>
+            <select id="language" data-label="language">
+                <option value="de">Deutsch</option>
+                <option value="en">English</option>
+                <option value="it">Italiano</option>
+                <option value="tr">Türkçe</option>
+                <option value="ar">العربية</option>
+            </select>
+        </header>
+
+        <div class="field">
+            <label class="label" for="amount" data-text="amount">Betrag</label>
+            <input type="text" id="amount" inputmode="decimal" autocomplete="off" value="1" aria-describedby="amount-error">
+            <p class="field-error" id="amount-error" role="alert" data-text="enterAmount" hidden></p>
         </div>
 
-        <h1>
-            <span>💱</span>
-            <span class="i18n" data-key="title">Currency Converter</span>
-            <span>🌍</span>
-        </h1>
-
-        <!-- Von Währung -->
-        <div class="currency-container">
-            <div class="custom-select-wrapper">
-                <div class="custom-select" id="custom-select-from">
-                    <div class="select-selected" id="selected-from">
-                        <img src="https://flagcdn.com/us.svg" alt="USD Flagge">
-                        <span>USD - US-Dollar</span>
+        <div class="currencies">
+            <div class="field">
+                <span class="label" id="from-label" data-text="from">Von</span>
+                <div class="picker" id="from">
+                    <button type="button" class="picker-button" id="from-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="from-label from-button">
+                        <img class="picker-flag" alt="">
+                        <span class="picker-text"><strong class="picker-code"></strong> <span class="picker-name"></span></span>
+                    </button>
+                    <div class="picker-panel" hidden>
+                        <input type="text" class="picker-search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="from-list" autocomplete="off" spellcheck="false" data-label="search" data-placeholder="search">
+                        <ul class="picker-list" id="from-list" role="listbox" aria-labelledby="from-label"></ul>
+                        <p class="picker-empty" data-text="noMatch" hidden></p>
                     </div>
-                    <div class="select-items" id="dropdown-from"></div>
                 </div>
             </div>
-            <input type="number" id="worth-first" placeholder="Betrag" value="1" min="0" step="any">
-        </div>
-
-        <!-- Nach Währung -->
-        <div class="currency-container">
-            <div class="custom-select-wrapper">
-                <div class="custom-select" id="custom-select-to">
-                    <div class="select-selected" id="selected-to">
-                        <img src="https://flagcdn.com/eu.svg" alt="EUR Flagge">
-                        <span>EUR - Euro</span>
+            <button type="button" class="swap" id="swap" data-label="swap">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="field">
+                <span class="label" id="to-label" data-text="to">Nach</span>
+                <div class="picker" id="to">
+                    <button type="button" class="picker-button" id="to-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="to-label to-button">
+                        <img class="picker-flag" alt="">
+                        <span class="picker-text"><strong class="picker-code"></strong> <span class="picker-name"></span></span>
+                    </button>
+                    <div class="picker-panel" hidden>
+                        <input type="text" class="picker-search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="to-list" autocomplete="off" spellcheck="false" data-label="search" data-placeholder="search">
+                        <ul class="picker-list" id="to-list" role="listbox" aria-labelledby="to-label"></ul>
+                        <p class="picker-empty" data-text="noMatch" hidden></p>
                     </div>
-                    <div class="select-items" id="dropdown-to"></div>
                 </div>
             </div>
-            <input type="number" id="worth-second" placeholder="0.00" readonly>
         </div>
 
-        <div class="exchange-rate" id="exchange-rate">
-            1 USD = 0.93 EUR
-        </div>
-        <div class="status">
-            <span class="i18n" data-key="status">Live-Wechselkurse | Echte Flaggen | Sofortige Umrechnung</span>
-        </div>
-    </div>
+        <section class="result" id="result" aria-live="polite">
+            <p id="result-from"></p>
+            <p class="result-value" id="result-value"></p>
+            <p id="result-rate" dir="ltr"></p>
+            <button type="button" class="retry" id="retry" data-text="retry" hidden></button>
+        </section>
 
-    <script src="script.js"></script>
+        <footer class="footer">
+            <p id="rates-info"></p>
+            <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" dir="ltr">Rates By Exchange Rate API</a>
+        </footer>
+    </main>
+
+    <script src="js/currencies.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="js/numbers.js"></script>
+    <script src="js/rates.js"></script>
+    <script src="js/currency-picker.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
